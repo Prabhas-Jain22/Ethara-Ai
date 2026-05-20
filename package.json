@@ -6,8 +6,8 @@
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "nodemon --watch server --exec node server/src/index.js",
     "dev:client": "npm --prefix client run dev",
-    "build": "npm --prefix client run build",
-    "postinstall": "prisma generate",
+    "build": "npm install --prefix client && npm --prefix client run build",
+    "postinstall": "npm install --prefix client && prisma generate",
     "migrate": "prisma db push --skip-generate",
     "start": "npm run migrate && node server/src/index.js",
     "prisma": "prisma"
