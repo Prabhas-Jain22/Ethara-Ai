@@ -7,7 +7,9 @@
     "dev:server": "nodemon --watch server --exec node server/src/index.js",
     "dev:client": "npm --prefix client run dev",
     "build": "npm --prefix client run build",
-    "start": "node server/src/index.js",
+    "postinstall": "prisma generate",
+    "migrate": "prisma db push --skip-generate",
+    "start": "npm run migrate && node server/src/index.js",
     "prisma": "prisma"
   },
   "dependencies": {
